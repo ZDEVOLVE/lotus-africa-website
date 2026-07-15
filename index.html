@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Lotus Africa — KENT Water Purifiers & Symphony Air Coolers Kenya</title>
+<meta name="description" content="Lotus Africa Ltd — Kenya's trusted source for KENT water purifiers and Symphony air coolers. Clean water and cool air for every Kenyan family."/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<style>
+/* ─── TOKENS ──────────────────────────────────────────── */
+:root {
+  --ink:    #08122B;
+  --azure:  #0046B8;
+  --sky:    #4A9FFF;
+  --teal:   #00C2D4;
+  --mist:   #EBF4FF;
+  --surface:#F8FAFE;
+  --white:  #FFFFFF;
+  --muted:  #5A6B8A;
+  --border: rgba(0,70,184,.10);
+  --dark:   #050E1C;
+  --navy:   #091428;
+  --ff-d:   'Fraunces', Georgia, serif;
+  --ff-b:   'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* ─── RESET ───────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:var(--ff-b);color:var(--ink);background:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+
+/* ─── NAV ─────────────────────────────────────────────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1.25rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,backdrop-filter .4s;
+}
+.nav.scrolled{
+  background:rgba(5,14,28,.82);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav-logo-badge{display:inline-flex;align-items:center;background:rgba(255,255,255,.92);padding:4px 9px;border-radius:6px;transition:background .2s}
+.nav-logo-badge:hover{background:#fff}
+.nav-logo-img{height:34px;width:auto;display:block;filter:none}
+.nav-links{display:flex;align-items:center;gap:2.5rem}
+.nav-links a{font-size:.8rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.7);transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--white);border:1px solid rgba(255,255,255,.3);padding:.5rem 1.35rem;transition:background .2s,border-color .2s}
+.nav-cta:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:.25rem}
+.hamburger span{display:block;width:24px;height:1px;background:rgba(255,255,255,.7);transition:all .3s}
+
+/* ─── HERO ────────────────────────────────────────────── */
+.hero-scrub{
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+}
+.hero-sticky{
+  position:relative;height:100vh;overflow:hidden;
+}
+.hero-bg-img{
+  position:absolute;inset:0;width:100%;height:120%;top:-10%;
+  background-image:url('assets/water-pure-web.jpg');
+  background-size:cover;background-position:center 40%;
+  will-change:transform;
+  animation:heroBgZoom 2.2s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+@keyframes heroBgZoom{
+  from{transform:scale(1.12) translateY(0)}
+  to{transform:scale(1.0) translateY(0)}
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,
+    rgba(5,14,28,.35) 0%,
+    rgba(5,14,28,.15) 40%,
+    rgba(5,14,28,.55) 100%);
+  z-index:1;
+}
+.hero-grain{
+  position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+}
+.hero-content{
+  position:absolute;inset:0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 2rem;
+}
+.hero-logo-badge{
+  display:inline-flex;align-items:center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  padding:10px 18px;margin-bottom:2rem;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  will-change:transform,opacity;
+}
+.hero-logo-img{height:52px;width:auto;display:block;filter:none}
+.hero-eyebrow{
+  font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1.25rem;will-change:transform,opacity;
+}
+.hero-title{
+  font-family:var(--ff-b);
+  font-size:clamp(3rem,7.8vw,6.8rem);
+  font-weight:800;font-style:normal;
+  color:var(--white);
+  line-height:.9;letter-spacing:-.05em;
+  margin-bottom:1.5rem;will-change:transform,opacity;
+  text-transform:uppercase;
+}
+.hero-title .accent{
+  background:linear-gradient(135deg,#6ABEFF,var(--teal));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-divider{width:1px;height:48px;background:rgba(255,255,255,.2);margin:0 auto 1.5rem;will-change:transform,opacity}
+.hero-sub{
+  font-size:1rem;font-weight:300;color:rgba(255,255,255,.7);
+  max-width:480px;line-height:1.8;margin-bottom:2.5rem;will-change:transform,opacity;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;will-change:transform,opacity}
+.btn-p{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--azure);color:#fff;padding:.75rem 1.75rem;
+  font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  transition:background .2s;
+}
+.btn-p:hover{background:#0055d8}
+.btn-o{
+  display:inline-flex;align-items:center;gap:.5rem;
+  border:1px solid rgba(255,255,255,.35);color:#fff;padding:.75rem 1.75rem;
+  font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  transition:background .2s,border-color .2s;
+}
+.btn-o:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7)}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:3;
+}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent);animation:scrollpulse 2s ease-in-out infinite}
+.hero-scroll span{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+@keyframes scrollpulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+
+/* ─── BRANDS BAR ──────────────────────────────────────── */
+.brands{
+  background:var(--navy);
+  padding:1.2rem 3rem;
+  display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.brands-label{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.18)}
+.brand-sep{width:1px;height:18px;background:rgba(255,255,255,.08)}
+.brand-name{font-family:var(--ff-d);font-size:1rem;font-weight:500;color:rgba(255,255,255,.45);letter-spacing:.08em}
+.brand-name.brand-kent{color:rgba(74,159,255,.75)}
+.brand-name.brand-sym{color:rgba(0,194,212,.75)}
+
+/* ─── STATS ──────────────────────────────────────────── */
+.stats{
+  background:var(--white);
+  padding:6rem 3rem;
+  position:relative;overflow:hidden;
+}
+.stats-bg{
+  position:absolute;inset:0;
+  background-image:url('assets/water-pure-web.jpg');
+  background-size:cover;background-position:center 30%;
+  opacity:.04;
+}
+.stats-inner{max-width:1200px;margin:0 auto}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);
+}
+.stat-item{
+  padding:3.5rem 2.5rem;border-right:1px solid var(--border);
+  text-align:center;position:relative;z-index:1;
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:var(--ff-d);font-size:clamp(3rem,5vw,4.5rem);
+  font-weight:500;font-style:italic;color:var(--azure);
+  letter-spacing:-.03em;line-height:1;margin-bottom:.75rem;
+  display:flex;align-items:baseline;justify-content:center;gap:.1em;
+}
+.stat-unit{font-size:.55em;color:var(--teal)}
+.stat-label{font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+/* ─── SECTION SHARED ─────────────────────────────────── */
+.s-inner{max-width:1200px;margin:0 auto}
+.s-tag{
+  display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--azure);margin-bottom:1rem;
+}
+.s-tag-light{color:rgba(74,159,255,.7)}
+.s-title{
+  font-family:var(--ff-d);font-size:clamp(2.25rem,4vw,3.5rem);
+  font-weight:500;font-style:italic;color:var(--ink);
+  line-height:1.05;letter-spacing:-.02em;margin-bottom:1.25rem;
+}
+.s-title em{color:var(--azure);font-style:italic}
+.s-title-light{color:var(--white)}
+.s-title-light em{color:var(--teal)}
+.s-body{font-size:1rem;font-weight:300;color:var(--muted);line-height:1.85;max-width:540px}
+
+/* ─── REVEAL ─────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px)}
+
+/* ─── CINEMATIC JOURNEY ──────────────────────────────── */
+.journey{position:relative;height:500vh}
+.journey-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.journey-panel{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;
+}
+.journey-panel.jp-active{opacity:1}
+
+/* Panel backgrounds */
+.jp-bg{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform}
+.jp1-bg{background-image:url('assets/water-murky-web.jpg')}
+.jp2-bg{background:linear-gradient(135deg,#030a15 0%,#061228 40%,#082040 100%)}
+.jp3-bg{background-image:url('assets/water-pure-web.jpg')}
+
+/* Dark overlay on panels */
+.jp-overlay{
+  position:absolute;inset:0;
+  background:rgba(5,14,28,.68);
+}
+.jp3-overlay{background:rgba(5,14,28,.52)}
+
+.jp-content{
+  position:relative;z-index:2;
+  text-align:center;padding:0 2rem;max-width:780px;
+  will-change:transform,opacity;
+}
+.jp-number{
+  font-family:var(--ff-d);font-size:clamp(6rem,15vw,12rem);
+  font-weight:500;font-style:italic;
+  color:rgba(255,255,255,.04);
+  line-height:1;letter-spacing:-.04em;
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;user-select:none;
+  white-space:nowrap;z-index:1;
+}
+.jp-eyebrow{
+  font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1.25rem;
+}
+.jp-title{
+  font-family:var(--ff-d);font-size:clamp(2.5rem,5.5vw,4.5rem);
+  font-weight:500;font-style:italic;
+  color:var(--white);line-height:1.0;letter-spacing:-.02em;
+  margin-bottom:1.25rem;
+}
+.jp-title .accent{color:var(--teal)}
+.jp-body{font-size:1rem;font-weight:300;color:rgba(255,255,255,.65);line-height:1.85;max-width:540px;margin:0 auto}
+.jp-dots{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:.5rem;z-index:3;
+}
+.jp-dot{width:6px;height:6px;background:rgba(255,255,255,.25);border-radius:50%;transition:background .3s,transform .3s}
+.jp-dot.active{background:var(--teal);transform:scale(1.4)}
+
+/* ─── PAIN ──────────────────────────────────────────── */
+.pain{
+  background:var(--dark);
+  padding:9rem 3rem;
+  position:relative;overflow:hidden;
+}
+.pain-img-bg{
+  position:absolute;inset:0;
+  background-image:url('assets/water-murky-web.jpg');
+  background-size:cover;background-position:center;
+  opacity:.12;
+}
+.pain-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto}
+.pain-header{margin-bottom:5rem}
+.pain-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start}
+.pain-list{list-style:none}
+.pain-item{
+  display:flex;gap:2rem;padding:2rem 0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.pain-item:first-child{padding-top:0}
+.pain-item:last-child{border-bottom:none}
+.pain-num{
+  font-family:var(--ff-d);font-size:3.5rem;font-weight:500;font-style:italic;
+  color:rgba(255,255,255,.06);line-height:1;flex-shrink:0;width:3rem;
+}
+.pain-text h4{
+  font-family:var(--ff-d);font-size:1.15rem;font-weight:500;font-style:italic;
+  color:var(--white);margin-bottom:.4rem;
+}
+.pain-text p{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.75}
+.pain-callout{
+  background:rgba(0,70,184,.1);border:1px solid rgba(0,70,184,.2);
+  padding:3rem;position:relative;
+}
+.pain-callout::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--azure),var(--teal));
+}
+.pain-callout-label{font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem}
+.pain-callout-text{
+  font-family:var(--ff-d);font-size:clamp(1.5rem,2.5vw,2.25rem);
+  font-weight:500;font-style:italic;color:var(--white);line-height:1.2;margin-bottom:1.25rem;
+}
+.pain-callout-text em{color:var(--teal)}
+.pain-callout-body{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:1.75rem}
+.pain-callout-cta{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--teal);
+}
+.pain-callout-cta svg{width:16px;height:16px;stroke:var(--teal)}
+
+/* ─── KENT PRODUCTS ──────────────────────────────────── */
+.kent-section{
+  background:var(--surface);
+  padding:9rem 3rem;
+  position:relative;overflow:hidden;
+}
+.kent-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:4rem;gap:2rem;
+}
+.kent-brand{
+  font-family:var(--ff-d);font-size:4rem;font-weight:700;font-style:italic;
+  color:var(--border);letter-spacing:-.04em;flex-shrink:0;
+  border:2px solid var(--border);padding:.25rem 1rem;color:var(--azure);
+  opacity:.35;
+}
+.products-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;
+}
+.product-card{
+  background:var(--white);border:1px solid var(--border);
+  display:flex;flex-direction:column;position:relative;
+  transition:border-color .3s,box-shadow .3s;
+  will-change:transform,opacity;
+}
+.product-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--azure),var(--teal));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .35s cubic-bezier(.25,.1,.25,1);
+}
+.product-card:hover{border-color:rgba(0,70,184,.25);box-shadow:0 20px 60px rgba(0,70,184,.1)}
+.product-card:hover::after{transform:scaleX(1)}
+.product-img-wrap{
+  height:210px;
+  background:linear-gradient(135deg,#EEF5FF,#D8EBF9);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:1rem;
+}
+.product-img-wrap img{
+  width:100%;height:100%;object-fit:contain;
+  mix-blend-mode:multiply;
+  transition:transform .4s cubic-bezier(.25,.1,.25,1);
+}
+.product-card:hover .product-img-wrap img{transform:scale(1.06)}
+.product-body{padding:1.25rem;flex:1;display:flex;flex-direction:column}
+.p-tag{font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem}
+.p-name{font-family:var(--ff-d);font-size:1.05rem;font-weight:600;font-style:italic;color:var(--ink);margin-bottom:.6rem}
+.p-desc{font-size:.82rem;font-weight:300;color:var(--muted);line-height:1.7;flex:1;margin-bottom:.85rem}
+.p-pills{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem}
+.pill{font-size:.56rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .5rem;border:1px solid var(--border);color:var(--muted)}
+.p-wa{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  background:#25D366;color:#fff;padding:.6rem;
+  font-size:.73rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  transition:background .2s;margin-top:auto;
+}
+.p-wa:hover{background:#1da851}
+.p-wa svg{width:15px;height:15px;fill:#fff;stroke:none}
+
+/* ─── HOW IT WORKS ───────────────────────────────────── */
+.how{
+  background:var(--white);
+  padding:9rem 3rem;
+}
+.how-header{text-align:center;margin-bottom:5rem}
+.how-header .s-title{margin:0 auto .75rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.steps::before{
+  content:'';position:absolute;top:4rem;left:calc(16.6% + 1px);right:calc(16.6% + 1px);
+  height:1px;background:var(--border);
+}
+.step{padding:0 2.5rem;text-align:center}
+.step-num{
+  display:inline-block;
+  font-family:var(--ff-d);font-size:clamp(5rem,8vw,8rem);
+  font-weight:500;font-style:italic;
+  color:rgba(0,70,184,.07);
+  line-height:1;letter-spacing:-.04em;margin-bottom:1.5rem;
+}
+.step h3{
+  font-family:var(--ff-d);font-size:1.2rem;font-weight:600;font-style:italic;
+  color:var(--ink);margin-bottom:.75rem;
+}
+.step p{font-size:.88rem;font-weight:300;color:var(--muted);line-height:1.8}
+
+/* ─── SYMPHONY ───────────────────────────────────────── */
+.symphony{
+  background:var(--navy);
+  padding:9rem 3rem;position:relative;overflow:hidden;
+}
+.sym-bg-img{
+  position:absolute;inset:0;
+  background-image:url('assets/water-pure-web.jpg');
+  background-size:cover;background-position:center top;
+  opacity:.05;filter:hue-rotate(180deg);
+}
+.sym-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:4rem;gap:2rem;
+  position:relative;z-index:1;
+}
+.sym-brand{
+  font-family:var(--ff-d);font-size:2.5rem;font-weight:600;font-style:italic;
+  color:rgba(0,194,212,.25);letter-spacing:-.02em;flex-shrink:0;
+}
+.sym-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;
+  position:relative;z-index:1;
+}
+.sym-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;position:relative;
+  transition:background .3s,border-color .3s;will-change:transform,opacity;
+}
+.sym-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--teal),var(--sky));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .35s cubic-bezier(.25,.1,.25,1);
+}
+.sym-card:hover{background:rgba(255,255,255,.07);border-color:rgba(0,194,212,.2)}
+.sym-card:hover::after{transform:scaleX(1)}
+.sym-img{
+  height:180px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.03);padding:.75rem;overflow:hidden;
+}
+.sym-img img{width:100%;height:100%;object-fit:contain;filter:brightness(1.1);transition:transform .4s}
+.sym-card:hover .sym-img img{transform:scale(1.06)}
+.sym-body{padding:1rem;flex:1;display:flex;flex-direction:column}
+.s-tag2{font-size:.55rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,194,212,.6);margin-bottom:.35rem}
+.sym-name{font-family:var(--ff-d);font-size:.95rem;font-weight:500;font-style:italic;color:var(--white);margin-bottom:.5rem}
+.sym-spec{font-size:.74rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.65;flex:1;margin-bottom:.75rem}
+.sym-stats{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin-bottom:.75rem}
+.sym-stat{background:rgba(255,255,255,.03);padding:.4rem .5rem}
+.sym-stat-n{font-family:var(--ff-d);font-size:.9rem;font-weight:600;font-style:italic;color:var(--teal)}
+.sym-stat-l{font-size:.52rem;color:rgba(255,255,255,.3);letter-spacing:.05em;text-transform:uppercase}
+.sym-wa{
+  display:flex;align-items:center;justify-content:center;gap:.4rem;
+  background:rgba(37,211,102,.15);border:1px solid rgba(37,211,102,.25);color:rgba(37,211,102,.9);
+  padding:.55rem;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  transition:background .2s,border-color .2s;margin-top:auto;
+}
+.sym-wa:hover{background:#25D366;border-color:#25D366;color:#fff}
+.sym-wa svg{width:14px;height:14px;fill:currentColor;stroke:none}
+
+/* ─── WHY ─────────────────────────────────────────────── */
+.why{
+  background:var(--navy);
+  padding:9rem 3rem;
+}
+.why-head{text-align:center;margin-bottom:4rem}
+.why-head .s-title{margin:0 auto .75rem}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.why-card{
+  background:var(--navy);padding:3rem 2rem;
+  transition:background .3s;will-change:transform,opacity;
+}
+.why-card:hover{background:#0b1a38}
+.why-icon-svg{width:28px;height:28px;stroke:var(--teal);margin-bottom:1.5rem}
+.why-card h3{
+  font-family:var(--ff-d);font-size:1.1rem;font-weight:600;font-style:italic;
+  color:var(--white);margin-bottom:.75rem;
+}
+.why-card p{font-size:.87rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.75}
+
+/* ─── CONTACT ─────────────────────────────────────────── */
+.contact{
+  background:var(--dark);
+  padding:9rem 3rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact-bg-img{
+  position:absolute;inset:0;
+  background-image:url('assets/water-pure-web.jpg');
+  background-size:cover;background-position:center 60%;
+  opacity:.08;
+}
+.contact-glow{
+  position:absolute;top:-30%;left:50%;transform:translateX(-50%);
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,70,184,.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.contact-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.contact-logo-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  padding:12px 20px;margin:0 auto 3rem;
+  backdrop-filter:blur(12px);
+}
+.contact-logo-img{height:52px;width:auto;display:block;filter:none}
+.contact h2{
+  font-family:var(--ff-d);font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:500;font-style:italic;color:var(--white);
+  line-height:1.05;letter-spacing:-.02em;margin-bottom:1.25rem;
+}
+.contact h2 em{color:var(--teal)}
+.contact p{font-size:1rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.85;margin-bottom:2.5rem}
+.contact-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:3.5rem}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:#25D366;color:#fff;padding:.85rem 2rem;
+  font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  transition:background .2s;
+}
+.btn-wa:hover{background:#1da851}
+.btn-wa svg{width:18px;height:18px;fill:#fff;stroke:none}
+.btn-email{
+  display:inline-flex;align-items:center;
+  border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.7);
+  padding:.85rem 2rem;
+  font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  transition:background .2s,border-color .2s;
+}
+.btn-email:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.5)}
+.contact-info{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap}
+.ci{display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:300;color:rgba(255,255,255,.4)}
+.ci svg{width:14px;height:14px;stroke:rgba(255,255,255,.35);flex-shrink:0}
+.ci a{color:inherit;transition:color .2s}.ci a:hover{color:rgba(255,255,255,.8)}
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+.footer{
+  background:#020810;
+  padding:2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  border-top:1px solid rgba(255,255,255,.04);
+}
+.footer-logo-wrap{display:inline-flex;align-items:center;background:rgba(255,255,255,.07);padding:3px 8px;border-radius:4px}
+.footer-logo-img{height:26px;width:auto;filter:none}
+.footer-copy{font-size:.72rem;color:rgba(255,255,255,.25);letter-spacing:.04em}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.72rem;color:rgba(255,255,255,.3);letter-spacing:.04em;text-transform:uppercase;font-weight:500;transition:color .2s}
+.footer-links a:hover{color:rgba(255,255,255,.7)}
+
+/* ─── WHATSAPP FAB ────────────────────────────────────── */
+.wa-fab{
+  position:fixed;bottom:2rem;right:2rem;z-index:300;
+  width:56px;height:56px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 24px rgba(37,211,102,.4);
+  transition:transform .2s,box-shadow .2s;
+}
+.wa-fab:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(37,211,102,.5)}
+.wa-fab svg{width:26px;height:26px;fill:#fff;stroke:none}
+
+/* ─── MOBILE MENU ─────────────────────────────────────── */
+.mobile-nav{
+  display:none;position:fixed;inset:0;z-index:190;
+  background:rgba(5,14,28,.96);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{font-size:1.5rem;font-family:var(--ff-d);font-style:italic;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.02em}
+.mobile-nav a:hover{color:#fff}
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:1200px){
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+  .sym-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-item{border-bottom:1px solid var(--border)}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .sym-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .pain-grid{grid-template-columns:1fr}
+  .kent-header{flex-direction:column}
+  .sym-header{flex-direction:column}
+  .steps{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .step{padding:0 0 2.5rem}
+  .footer{flex-direction:column;text-align:center}
+}
+@media(max-width:600px){
+  .hero-title{font-size:3rem}
+  .products-grid{grid-template-columns:1fr}
+  .sym-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .stat-item{border-right:none}
+  .nav{padding:1rem 1.25rem}
+  .brands{padding:1rem 1.25rem;gap:1.25rem}
+  .kent-section,.pain,.how,.symphony,.why,.contact{padding:5rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG DEFS -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="wa-svg" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M11.994 2.002C6.477 2.002 2 6.479 2 11.994c0 1.763.463 3.414 1.268 4.85L2 22l5.344-1.401A9.956 9.956 0 0 0 11.994 22C17.511 22 22 17.523 22 12.006 22 6.489 17.511 2.002 11.994 2.002z"/>
+  </symbol>
+</svg>
+
+
+<!-- ═══ NAV ══════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo-badge">
+    <img src="lotus-africa-logo.png" alt="Lotus Africa" class="nav-logo-img"/>
+  </a>
+  <div class="nav-links">
+    <a href="#kent">Water Purifiers</a>
+    <a href="#symphony">Air Coolers</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="https://wa.me/254700000000?text=Hi%20Lotus%20Africa!" class="nav-cta" target="_blank" rel="noopener">WhatsApp Us</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#kent" onclick="closeMobileMenu()">Water Purifiers</a>
+  <a href="#symphony" onclick="closeMobileMenu()">Air Coolers</a>
+  <a href="#why" onclick="closeMobileMenu()">Why Us</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="https://wa.me/254700000000" target="_blank" rel="noopener" style="color:var(--teal)">WhatsApp Us</a>
+</div>
+
+<!-- ═══ VIDEO SCRUB HERO ══════════════════════════════════ -->
+<section class="hero-scrub" id="hero">
+  <div class="hero-sticky">
+    <div class="hero-bg-img" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+
+    <div class="hero-content">
+      <div class="hero-logo-badge" id="hl-badge">
+        <img src="lotus-africa-logo.png" alt="Lotus Africa" class="hero-logo-img"/>
+      </div>
+      <div class="hero-eyebrow" id="hl-eye">Kenya's Authorised Distributor</div>
+      <h1 class="hero-title" id="hl-title">
+        Your Water<br/>
+        Contains More<br/>
+        <span class="accent">Than You Think.</span>
+      </h1>
+      <div class="hero-divider" id="hl-div"></div>
+      <p class="hero-sub" id="hl-sub">Lotus Africa brings world-class KENT water purification and Symphony air cooling technology to every Kenyan family. Your health is our mission.</p>
+      <div class="hero-btns" id="hl-btns">
+        <a href="#kent" class="btn-p">Explore Products</a>
+        <a href="https://wa.me/254700000000?text=Hi%20Lotus%20Africa!" class="btn-o" target="_blank" rel="noopener">Talk to Us</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll" id="hl-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRANDS BAR ════════════════════════════════════════ -->
+<div class="brands">
+  <span class="brands-label">Official Distributor For</span>
+  <div class="brand-sep"></div>
+  <span class="brand-name brand-kent">KENT RO Systems</span>
+  <div class="brand-sep"></div>
+  <span class="brand-name brand-sym">Symphony Air Coolers</span>
+</div>
+
+<!-- ═══ STATS ═════════════════════════════════════════════ -->
+<section class="stats">
+  <div class="stats-bg"></div>
+  <div class="stats-inner">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num"><span class="count" data-target="500">0</span><span class="stat-unit">+</span></div>
+        <div class="stat-label">Families Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="count" data-target="8">0</span></div>
+        <div class="stat-label">KENT Products</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="count" data-target="5">0</span></div>
+        <div class="stat-label">Symphony Models</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="count" data-target="99">0</span><span class="stat-unit">%</span></div>
+        <div class="stat-label">Contaminant Removal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CINEMATIC JOURNEY ═════════════════════════════════ -->
+<section class="journey" id="journey">
+  <div class="journey-sticky">
+
+    <!-- Panel 1: The Problem -->
+    <div class="journey-panel" id="jp1">
+      <div class="jp-bg jp1-bg" id="jpbg1"></div>
+      <div class="jp-overlay"></div>
+      <div class="jp-number">01</div>
+      <div class="jp-content" id="jpc1">
+        <div class="jp-eyebrow">The Hidden Truth</div>
+        <h2 class="jp-title">What's really in<br/><span class="accent">your water?</span></h2>
+        <p class="jp-body">Nairobi tap water travels through aging pipes that can carry bacteria, heavy metals, chlorine, and dissolved solids. By the time it reaches your glass, it can carry bacteria, heavy metals, chlorine, and dissolved solids that no amount of boiling will remove.</p>
+      </div>
+    </div>
+
+    <!-- Panel 2: The Science -->
+    <div class="journey-panel" id="jp2">
+      <div class="jp-bg jp2-bg"></div>
+      <div class="jp-overlay"></div>
+      <div class="jp-number">02</div>
+      <div class="jp-content" id="jpc2">
+        <div class="jp-eyebrow">The Science of Purity</div>
+        <h2 class="jp-title">Multi-stage purification<br/><span class="accent">removes it all</span></h2>
+        <p class="jp-body">KENT's 7-stage RO + UV + UF technology forces water through a 0.0001 micron membrane — physically blocking dissolved salts, heavy metals, bacteria, viruses, and cysts. Retains calcium and magnesium. Pure, mineral-rich water every time.</p>
+      </div>
+    </div>
+
+    <!-- Panel 3: The Solution -->
+    <div class="journey-panel" id="jp3">
+      <div class="jp-bg jp3-bg" id="jpbg3"></div>
+      <div class="jp-overlay jp3-overlay"></div>
+      <div class="jp-number">03</div>
+      <div class="jp-content" id="jpc3">
+        <div class="jp-eyebrow">Pure Is Possible</div>
+        <h2 class="jp-title">Crystal clear water,<br/><span class="accent">every single day</span></h2>
+        <p class="jp-body">With a KENT purifier from Lotus Africa, your family gets WHO-standard drinking water from any tap in your home. No more buying bottled water. No more uncertainty. No more compromise. Just pure.</p>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="jp-dots">
+      <div class="jp-dot active" id="jdot1"></div>
+      <div class="jp-dot" id="jdot2"></div>
+      <div class="jp-dot" id="jdot3"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PAIN POINTS ═══════════════════════════════════════ -->
+<section class="pain section" id="pain">
+  <div class="pain-img-bg"></div>
+  <div class="pain-inner">
+    <div class="pain-header">
+      <span class="s-tag s-tag-light reveal">The Problem</span>
+      <h2 class="s-title s-title-light s-title reveal">Six reasons your family<br/>needs a water purifier <em>now</em></h2>
+    </div>
+    <div class="pain-grid">
+      <ul class="pain-list">
+        <li class="pain-item reveal">
+          <div class="pain-num">01</div>
+          <div class="pain-text">
+            <h4>Borehole & Tank Water is Invisible Risk</h4>
+            <p>Most Nairobi homes rely on borehole or tank water — which may look clear but contain iron, bacteria, and dissolved solids far above safe limits.</p>
+          </div>
+        </li>
+        <li class="pain-item reveal">
+          <div class="pain-num">02</div>
+          <div class="pain-text">
+            <h4>Boiling Doesn't Remove Heavy Metals</h4>
+            <p>Boiling kills bacteria but concentrates dissolved salts, lead, and fluoride. You could be drinking technically "boiled" water that's still toxic.</p>
+          </div>
+        </li>
+        <li class="pain-item reveal">
+          <div class="pain-num">03</div>
+          <div class="pain-text">
+            <h4>Children Are Most Vulnerable</h4>
+            <p>Developing bodies absorb contaminants faster. Prolonged consumption of contaminated water affects brain development and immune function in children under 12.</p>
+          </div>
+        </li>
+        <li class="pain-item reveal">
+          <div class="pain-num">04</div>
+          <div class="pain-text">
+            <h4>Hard Water Destroys Your Appliances</h4>
+            <p>High mineral content builds scale on your geyser, pipes, and washing machine. The average Nairobi household loses Ksh 15,000+ per year to hard water damage.</p>
+          </div>
+        </li>
+        <li class="pain-item reveal">
+          <div class="pain-num">05</div>
+          <div class="pain-text">
+            <h4>Iron & Rust Stain Everything</h4>
+            <p>Borehole iron leaves orange stains on clothes, sinks, and tiles — and metallic-tasting water that makes tea, coffee, and cooking taste off.</p>
+          </div>
+        </li>
+        <li class="pain-item reveal">
+          <div class="pain-num">06</div>
+          <div class="pain-text">
+            <h4>Bottled Water is Expensive & Unverified</h4>
+            <p>A family of 4 spending Ksh 2,500/month on bottled water wastes Ksh 30,000/year — on water that often comes from the same municipal supply.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="pain-callout reveal">
+        <div class="pain-callout-label">The Solution</div>
+        <p class="pain-callout-text">One KENT purifier pays for itself in under <em>12 months.</em></p>
+        <p class="pain-callout-body">Lotus Africa provides genuine KENT water purifiers backed by full warranty, professional installation across Nairobi, and ongoing after-sales support. Your family deserves clean water — not monthly bottled water bills.</p>
+        <a href="https://wa.me/254700000000?text=Hi%20Lotus%20Africa!%20I%27d%20like%20to%20know%20more%20about%20KENT%20purifiers." target="_blank" rel="noopener" class="pain-callout-cta">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 5.53 5.53l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+          Get a free consultation →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KENT PRODUCTS ══════════════════════════════════════ -->
+<section class="kent-section" id="kent">
+  <div class="s-inner">
+    <div class="kent-header">
+      <div>
+        <span class="s-tag reveal">Water Purification</span>
+        <h2 class="s-title">KENT <em>Product Range</em></h2>
+        <p class="s-body reveal">India's #1 water purifier brand — engineered for Kenya's challenging water conditions. Every unit backed by full warranty and Lotus Africa after-sales support.</p>
+      </div>
+      <div class="kent-brand reveal">KENT</div>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="https://www.kent.co.in/cdn/shop/files/kent-elite-plus-new-1.webp?v=1774440996" alt="KENT Elite II Plus" loading="lazy"/></div>
+        <div class="product-body">
+          <div class="p-tag">RO + UV + UF</div>
+          <div class="p-name">KENT Elite II Plus</div>
+          <p class="p-desc">Wall-mountable multi-stage purifier. Removes dissolved impurities, bacteria, viruses, and cysts. TDS controller retains essential minerals for healthy water.</p>
+          <div class="p-pills"><span class="pill">RO+UV+UF</span><span class="pill">TDS Control</span><span class="pill">Zero Wastage</span></div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20KENT%20Elite%20II%20Plus." class="p-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="https://www.kent.co.in/cdn/shop/files/kent-sapphire-black-1.webp?v=1775645253" alt="KENT Sapphire-B" loading="lazy"/></div>
+        <div class="product-body">
+          <div class="p-tag">7-Stage Premium</div>
+          <div class="p-name">KENT Sapphire-B</div>
+          <p class="p-desc">Advanced 7-stage purification: RO + UF + UV + Alkaline + Copper enrichment + TDS Control + UV in Tank. In-tank UV keeps water pure for longer.</p>
+          <div class="p-pills"><span class="pill">Alkaline</span><span class="pill">Copper</span><span class="pill">UV in Tank</span></div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20KENT%20Sapphire-B." class="p-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="https://www.kent.co.in/cdn/shop/files/kent-galaxy-1.webp?v=1774441298" alt="KENT Galaxy" loading="lazy"/></div>
+        <div class="product-body">
+          <div class="p-tag">Under-Counter</div>
+          <div class="p-name">KENT Galaxy</div>
+          <p class="p-desc">Compact under-counter RO purifier delivering 15 litres/hour. Perfect for apartments and offices with limited counter space.</p>
+          <div class="p-pills"><span class="pill">15L/hr</span><span class="pill">Under-Counter</span><span class="pill">RO</span></div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20KENT%20Galaxy." class="p-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="https://www.kent.co.in/cdn/shop/files/kent-automatic-water-softener-8L-1.webp?v=1774440829" alt="KENT Auto Softener 8L" loading="lazy"/></div>
+        <div class="product-body">
+          <div class="p-tag">Water Softener</div>
+          <div class="p-name">KENT Auto Softener 8L</div>
+          <p class="p-desc">Removes hardness-causing calcium and magnesium ions. Prevents scale build-up on pipes and appliances. Fully automatic regeneration — set and forget.</p>
+          <div class="p-pills"><span class="pill">8L Tank</span><span class="pill">Auto Regen</span><span class="pill">Scale-Free</span></div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20KENT%20Auto%20Softener%208L." class="p-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="https://www.kent.co.in/cdn/shop/files/kent-auto-soft-25L-1.webp?v=1774440563" alt="KENT Auto Softener 25L" loading="lazy"/></div>
+        <div class="product-body">
+          <div class="p-tag">Commercial Softener</div>
+          <div class="p-name">KENT Auto Softener 25L</div>
+          <p class="p-desc">Heavy-duty whole-house water softener for large homes and commercial properties. Protects all connected appliances simultaneously from hard water damage.</p>
+          <div class="p-pills"><span class="pill">25L Tank</span><span class="pill">Whole House</span><span class="pill">Commercial</span></div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20KENT%20Auto%20Softener%2025L." class="p-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="https://www.kent.co.in/cdn/shop/files/kent-automatic-iron-removal-filter-100l-1.webp?v=1775539292" alt="KENT Iron Removal Filter" loading="lazy"/></div>
+        <div class="product-body">
+          <div class="p-tag">Borehole Specialist</div>
+          <div class="p-name">KENT Iron Removal Filter</div>
+          <p class="p-desc">Engineered for Kenyan borehole water. Removes dissolved and suspended iron, manganese, and hydrogen sulphide. Eliminates metallic taste and rust staining.</p>
+          <div class="p-pills"><span class="pill">Iron Removal</span><span class="pill">Borehole</span><span class="pill">Rust-Free</span></div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20KENT%20Iron%20Removal%20Filter." class="p-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="https://www.kent.co.in/cdn/shop/files/kent-automatic-sand-filter-softener-100l-1.webp?v=1774440221" alt="KENT Sand Filter" loading="lazy"/></div>
+        <div class="product-body">
+          <div class="p-tag">Pre-Filtration</div>
+          <div class="p-name">KENT Sand Filter</div>
+          <p class="p-desc">High-capacity sand filtration removes suspended solids and turbidity from tank and borehole water before secondary purification. Extends membrane life significantly.</p>
+          <div class="p-pills"><span class="pill">Turbidity</span><span class="pill">Tank Water</span><span class="pill">Membrane Protection</span></div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20KENT%20Sand%20Filter." class="p-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap"><img src="https://www.kent.co.in/cdn/shop/files/info-web-ha-ultima-4-x-1.webp?v=1774520900" alt="KENT Vegetable Disinfectant" loading="lazy"/></div>
+        <div class="product-body">
+          <div class="p-tag">Food Safety</div>
+          <div class="p-name">KENT Vegetable Disinfectant</div>
+          <p class="p-desc">Ozone-powered purifier eliminates pesticides, bacteria, and harmful chemicals from fruits and vegetables. Essential for Nairobi market produce and imported foods.</p>
+          <div class="p-pills"><span class="pill">Ozone Tech</span><span class="pill">Pesticide-Free</span><span class="pill">Food Safe</span></div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20KENT%20Vegetable%20Disinfectant." class="p-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire on WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ══════════════════════════════════════ -->
+<section class="how section">
+  <div class="s-inner">
+    <div class="how-header">
+      <span class="s-tag reveal">The Science of Clean</span>
+      <h2 class="s-title" style="margin:0 auto .75rem">How KENT <em>Purification Works</em></h2>
+      <p class="s-body reveal" style="margin:0 auto;text-align:center">Every drop passes through multiple stages of purification — so what reaches your glass is genuinely pure.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Pre-Filtration</h3>
+        <p>Sediment and activated carbon filters remove suspended particles, chlorine, and odours — protecting the RO membrane and improving taste from the very first stage.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">02</span>
+        <h3>Reverse Osmosis</h3>
+        <p>Water is forced through a semi-permeable RO membrane with 0.0001 micron pores — physically blocking dissolved salts, heavy metals, bacteria, viruses, and cysts.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">03</span>
+        <h3>UV + UF + TDS Balance</h3>
+        <p>UV destroys surviving micro-organisms. UF catches remaining cysts. TDS Controller blends mineral-rich water back in — pure water that's still nourishing for your body.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SYMPHONY ══════════════════════════════════════════ -->
+<section class="symphony" id="symphony">
+  <div class="sym-bg-img"></div>
+  <div class="s-inner">
+    <div class="sym-header">
+      <div>
+        <span class="s-tag s-tag-light reveal">Air Cooling</span>
+        <h2 class="s-title s-title-light"><em>Symphony</em> Air Coolers &amp; Fans</h2>
+        <p class="s-body reveal" style="color:rgba(255,255,255,.5)">Eco-friendly evaporative cooling at a fraction of AC cost. No chemicals, no compressors — just fresh, cool air. Perfect for Nairobi's climate.</p>
+      </div>
+      <div class="sym-brand reveal">Symphony</div>
+    </div>
+    <div class="sym-grid">
+
+      <div class="sym-card">
+        <div class="sym-img"><img src="https://symphonylimited.com/wp-content/uploads/2023/04/Diet-3d-20i.png" alt="Symphony Diet 3D 20i"/></div>
+        <div class="sym-body">
+          <div class="s-tag2">Personal · Bedroom</div>
+          <div class="sym-name">Diet 3D 20i</div>
+          <p class="sym-spec">3-side honeycomb pads, pop-up touch panel, magnetic remote. Water shortage alarm. Dust filter. 1–7hr timer.</p>
+          <div class="sym-stats">
+            <div class="sym-stat"><div class="sym-stat-n">20L</div><div class="sym-stat-l">Tank</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">14m²</div><div class="sym-stat-l">Room</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">110W</div><div class="sym-stat-l">Power</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">960</div><div class="sym-stat-l">m³/hr</div></div>
+          </div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20Symphony%20Diet%203D%2020i." class="sym-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire</a>
+        </div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-img"><img src="https://symphonylimited.com/wp-content/uploads/2023/05/Diet-3D-30-3.png" alt="Symphony Diet 3D 30i"/></div>
+        <div class="sym-body">
+          <div class="s-tag2">Room · Small Office</div>
+          <div class="sym-name">Diet 3D 30i</div>
+          <p class="sym-spec">Larger capacity with pop-up touch control and magnetic remote. 3-side honeycomb pads for efficient all-round cooling.</p>
+          <div class="sym-stats">
+            <div class="sym-stat"><div class="sym-stat-n">30L</div><div class="sym-stat-l">Tank</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">16m²</div><div class="sym-stat-l">Room</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">110W</div><div class="sym-stat-l">Power</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">1260</div><div class="sym-stat-l">m³/hr</div></div>
+          </div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20Symphony%20Diet%203D%2030i." class="sym-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire</a>
+        </div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-img"><img src="https://symphonylimited.com/wp-content/uploads/2023/02/Winter-i-1.webp" alt="Symphony Winter i"/></div>
+        <div class="sym-body">
+          <div class="s-tag2">Large Room · Lounge</div>
+          <div class="sym-name">Winter i</div>
+          <p class="sym-spec">4-side honeycomb pads, axial fan, patented design. Quietest in its category. Feather-touch control panel, remote. Ideal for large living areas.</p>
+          <div class="sym-stats">
+            <div class="sym-stat"><div class="sym-stat-n">56L</div><div class="sym-stat-l">Tank</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">37m²</div><div class="sym-stat-l">Room</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">190W</div><div class="sym-stat-l">Power</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">3600</div><div class="sym-stat-l">m³/hr</div></div>
+          </div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20Symphony%20Winter%20i." class="sym-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire</a>
+        </div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-img"><img src="https://symphonylimited.com/wp-content/uploads/2023/06/Winter-80XLi.png" alt="Symphony Winter 80XLi"/></div>
+        <div class="sym-body">
+          <div class="s-tag2">XL · Commercial</div>
+          <div class="sym-name">Winter 80XLi</div>
+          <p class="sym-spec">Flagship XL cooler for showrooms, restaurants, warehouses. 80L tank for extended cooling, massive pad area, axial fan technology.</p>
+          <div class="sym-stats">
+            <div class="sym-stat"><div class="sym-stat-n">80L</div><div class="sym-stat-l">Tank</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">40m²</div><div class="sym-stat-l">Room</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">190W</div><div class="sym-stat-l">Power</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">3600</div><div class="sym-stat-l">m³/hr</div></div>
+          </div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20Symphony%20Winter%2080XLi." class="sym-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire</a>
+        </div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-img"><img src="https://symphonylimited.com/wp-content/uploads/2023/04/Surround-i-RH.png" alt="Symphony Surround-i Tower"/></div>
+        <div class="sym-body">
+          <div class="s-tag2">Tower Fan · Bladeless</div>
+          <div class="sym-name">Surround-i Tower</div>
+          <p class="sym-spec">Bladeless technology, 25ft air throw, 45° swivel, touchscreen panel, dust filter, remote. Safe for kids and pets. Modern design for any room.</p>
+          <div class="sym-stats">
+            <div class="sym-stat"><div class="sym-stat-n">135W</div><div class="sym-stat-l">Power</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">25ft</div><div class="sym-stat-l">Air Throw</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">45°</div><div class="sym-stat-l">Swivel</div></div>
+            <div class="sym-stat"><div class="sym-stat-n">7.1kg</div><div class="sym-stat-l">Weight</div></div>
+          </div>
+          <a href="https://wa.me/254700000000?text=Hi!%20I%27m%20interested%20in%20the%20Symphony%20Surround-i." class="sym-wa" target="_blank"><svg><use href="#wa-svg"/></svg> Enquire</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY LOTUS AFRICA ══════════════════════════════════ -->
+<section class="why section" id="why">
+  <div class="s-inner">
+    <div class="why-head">
+      <span class="s-tag s-tag-light reveal">Why Lotus Africa</span>
+      <h2 class="s-title s-title-light" style="margin:0 auto .75rem">Your trusted partner for<br/><em>healthy living</em></h2>
+      <p class="s-body reveal" style="margin:0 auto;text-align:center;color:rgba(255,255,255,.45)">We don't just sell equipment — we deliver complete solutions, professional installation, and ongoing support so your family always has clean water and cool air.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <svg class="why-icon-svg" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4m-3-4a7 7 0 0 1-2-5V5h14v7a7 7 0 0 1-2 5"/><path d="M5 5H3m18 0h-2"/></svg>
+        <h3>World-Class Brands</h3>
+        <p>KENT is India's most awarded water purifier brand. Symphony is Asia's largest air cooler company. We bring the world's best to Kenya.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon-svg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <h3>Expert Installation</h3>
+        <p>Professional installation across Nairobi and surrounding counties. Our trained technicians ensure your system works perfectly from day one.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon-svg" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 5.53 5.53l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        <h3>After-Sales Support</h3>
+        <p>Filter replacements, maintenance, and service — available via WhatsApp, phone, or in-person. We are with you long after the sale.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <h3>100% Genuine Products</h3>
+        <p>Every product is original with full manufacturer warranty. No counterfeits. No grey imports. Buy with complete confidence every time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="contact-bg-img"></div>
+  <div class="contact-glow"></div>
+  <div class="contact-inner reveal">
+    <div class="contact-logo-badge">
+      <img src="lotus-africa-logo.png" alt="Lotus Africa" class="contact-logo-img"/>
+    </div>
+    <h2>Ready for <em>clean water</em><br/>and cool air?</h2>
+    <p>Speak to our team today. We'll help you choose the right products for your home, office, or property — and handle everything from delivery to installation.</p>
+    <div class="contact-btns">
+      <a href="https://wa.me/254700000000?text=Hi%20Lotus%20Africa!%20I%27d%20like%20to%20get%20a%20quote." class="btn-wa" target="_blank" rel="noopener">
+        <svg width="18" height="18"><use href="#wa-svg"/></svg>
+        WhatsApp Us Now
+      </a>
+      <a href="mailto:info@lotusafrica.co.ke" class="btn-email">Email Us</a>
+    </div>
+    <div class="contact-info">
+      <div class="ci">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Nairobi, Kenya
+      </div>
+      <div class="ci">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 5.53 5.53l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        <a href="tel:+254700000000">+254 700 000 000</a>
+      </div>
+      <div class="ci">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:info@lotusafrica.co.ke">info@lotusafrica.co.ke</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer class="footer">
+  <a href="#" class="footer-logo-wrap">
+    <img src="lotus-africa-logo.png" alt="Lotus Africa" class="footer-logo-img"/>
+  </a>
+  <p class="footer-copy">© 2026 Lotus Africa Ltd. Nairobi, Kenya.</p>
+  <nav class="footer-links">
+    <a href="#kent">Products</a>
+    <a href="#why">About</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/254700000000" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/254700000000?text=Hi%20Lotus%20Africa!" class="wa-fab" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><use href="#wa-svg"/></svg>
+</a>
+
+<script>
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+/* ─── LENIS ──────────────────────────────────────────── */
+const lenis = new Lenis({ duration:1.4, easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)), touchMultiplier:2 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+ScrollTrigger.normalizeScroll(true);
+
+/* ─── NAV SCROLL STATE ───────────────────────────────── */
+const nav = document.getElementById('nav');
+ScrollTrigger.create({
+  start:'top -80',
+  onUpdate(self){ nav.classList.toggle('scrolled', self.progress > 0) }
+});
+
+/* ─── HAMBURGER ──────────────────────────────────────── */
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+function closeMobileMenu(){ mobileNav.classList.remove('open') }
+
+/* ─── HERO ───────────────────────────────────────────── */
+// Entrance animation
+gsap.set(['#hl-badge','#hl-eye','#hl-title','#hl-div','#hl-sub','#hl-btns','#hl-scroll'], { opacity:0, y:24 });
+const heroTl = gsap.timeline({ delay:.4 });
+heroTl
+  .to('#hl-badge',  { opacity:1, y:0, duration:.7, ease:'power3.out' })
+  .to('#hl-eye',   { opacity:1, y:0, duration:.6, ease:'power3.out' }, '-=.35')
+  .to('#hl-title', { opacity:1, y:0, duration:1,  ease:'power3.out' }, '-=.45')
+  .to('#hl-div',   { opacity:1, y:0, duration:.5, ease:'power3.out' }, '-=.4')
+  .to('#hl-sub',   { opacity:1, y:0, duration:.6, ease:'power3.out' }, '-=.4')
+  .to('#hl-btns',  { opacity:1, y:0, duration:.5, ease:'power3.out', stagger:.1 }, '-=.4')
+  .to('#hl-scroll',{ opacity:1, y:0, duration:.4, ease:'power3.out' }, '-=.2');
+
+// Parallax — image drifts up as hero scrolls out of view
+gsap.to('#hero-bg', {
+  yPercent: 25,
+  ease:'none',
+  scrollTrigger:{
+    trigger:'.hero-scrub',
+    start:'top top',
+    end:'bottom top',
+    scrub:true
+  }
+});
+
+/* ─── JOURNEY ────────────────────────────────────────── */
+const jPanels   = ['#jp1','#jp2','#jp3'];
+const jContents = ['#jpc1','#jpc2','#jpc3'];
+const jDots     = ['#jdot1','#jdot2','#jdot3'];
+let   jActive   = 0;
+
+// Initial states — panels 2 & 3 hidden, content all hidden
+gsap.set('#jp1', { opacity:1 });
+gsap.set(['#jp2','#jp3'], { opacity:0 });
+gsap.set(['#jpc1','#jpc2','#jpc3'], { opacity:0, y:40 });
+
+function goToPanel(idx) {
+  idx = Math.max(0, Math.min(2, idx));
+  if (idx === jActive) return;
+  const from = jActive;
+  jActive = idx;
+
+  // Kill any running tweens first to prevent overlaps
+  [jPanels[from], jContents[from], jPanels[idx], jContents[idx]].forEach(sel => {
+    const el = document.querySelector(sel);
+    if (el) gsap.killTweensOf(el);
+  });
+
+  // Exit current panel
+  gsap.to(document.querySelector(jContents[from]), { opacity:0, y:-25, duration:.3, ease:'power2.in' });
+  gsap.to(document.querySelector(jPanels[from]),   { opacity:0, duration:.35, ease:'power2.in' });
+
+  // Enter next panel — short delay so exit is visible first
+  gsap.to(document.querySelector(jPanels[idx]),   { opacity:1, duration:.4, ease:'power2.out', delay:.2 });
+  gsap.to(document.querySelector(jContents[idx]), { opacity:1, y:0, duration:.5, ease:'power3.out', delay:.25 });
+
+  // Update progress dots
+  jDots.forEach((d, i) => document.querySelector(d).classList.toggle('active', i === idx));
+}
+
+// Show first panel content when journey enters viewport
+ScrollTrigger.create({
+  trigger:'.journey', start:'top 80%', once:true,
+  onEnter(){ gsap.to(document.querySelector(jContents[0]), { opacity:1, y:0, duration:.8, ease:'power3.out' }) }
+});
+
+// Trigger transitions at 33% and 66% through the 500vh section
+// 33% = ~165vh of scrolling, 66% = ~330vh — requires deliberate scroll
+[33, 66].forEach((bp, i) => {
+  ScrollTrigger.create({
+    trigger:'.journey',
+    start:`${bp}% top`,
+    end:`${bp + 4}% top`,
+    onEnter()    { goToPanel(i + 1); },
+    onLeaveBack(){ goToPanel(i); }
+  });
+});
+
+// Parallax on photo panel backgrounds
+gsap.to('#jpbg1', {
+  yPercent:-15, ease:'none',
+  scrollTrigger:{ trigger:'.journey', start:'top bottom', end:'bottom top', scrub:true }
+});
+gsap.to('#jpbg3', {
+  yPercent:-15, ease:'none',
+  scrollTrigger:{ trigger:'.journey', start:'top bottom', end:'bottom top', scrub:true }
+});
+
+/* ─── STATS COUNT-UP ─────────────────────────────────── */
+document.querySelectorAll('.count').forEach(el => {
+  const target = parseInt(el.dataset.target);
+  gsap.to(el, {
+    scrollTrigger:{ trigger:el, start:'top 85%', once:true },
+    innerHTML: target, duration:2.2, ease:'power2.out',
+    snap:{ innerHTML:1 },
+    onUpdate(){ el.innerHTML = Math.round(parseFloat(el.innerHTML)).toLocaleString() }
+  });
+});
+
+/* ─── SECTION REVEALS ────────────────────────────────── */
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.to(el, {
+    scrollTrigger:{ trigger:el, start:'top 88%', toggleActions:'play none none reverse' },
+    opacity:1, y:0, duration:.75, ease:'power3.out'
+  });
+});
+
+/* ─── TITLE REVEALS (SplitType) ──────────────────────── */
+document.querySelectorAll('.s-title').forEach(el => {
+  const split = new SplitType(el, { types:'lines' });
+  gsap.set(split.lines, { overflow:'hidden' });
+  gsap.from(split.lines, {
+    scrollTrigger:{ trigger:el, start:'top 86%', toggleActions:'play none none reverse' },
+    yPercent:110, opacity:0, duration:.8, ease:'power3.out', stagger:.12
+  });
+});
+
+/* ─── PRODUCT GRID STAGGER ───────────────────────────── */
+['.products-grid','.sym-grid','.why-grid'].forEach(grid => {
+  const cards = document.querySelectorAll(grid + ' > *');
+  if(!cards.length) return;
+  gsap.set(cards, { opacity:0, y:28 });
+  ScrollTrigger.create({
+    trigger:grid, start:'top 88%', once:true,
+    onEnter(){ gsap.to(cards, { opacity:1, y:0, duration:.65, ease:'power3.out', stagger:.05 }) }
+  });
+});
+
+/* ─── PRODUCT CARD HOVER (GSAP) ──────────────────────── */
+document.querySelectorAll('.product-card, .sym-card').forEach(card => {
+  card.addEventListener('mouseenter', () => gsap.to(card, { y:-5, duration:.25, ease:'power2.out' }));
+  card.addEventListener('mouseleave', () => gsap.to(card, { y:0, duration:.3, ease:'power3.out' }));
+});
+
+/* ─── PAIN LIST STAGGER ──────────────────────────────── */
+const painItems = document.querySelectorAll('.pain-item');
+if(painItems.length) {
+  gsap.set(painItems, { opacity:0, x:-20 });
+  ScrollTrigger.create({
+    trigger:'.pain-list', start:'top 85%', once:true,
+    onEnter(){ gsap.to(painItems, { opacity:1, x:0, duration:.6, ease:'power3.out', stagger:.1 }) }
+  });
+}
+
+ScrollTrigger.refresh();
+</script>
+</body>
+</html>
